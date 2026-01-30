@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Space Defender - Epic Space Shooter</title>
+    <meta name="description"
+        content="An exciting space shooter game where you control a spaceship, dodge enemies, and survive the cosmic battle!">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <!-- Audio Elements -->
+    <audio id="background-music" loop>
+        <source src="assets/soundtrack.mp3" type="audio/wav">
+    </audio>
+    <audio id="explosion-sound">
+        <source src="assets/explotion.wav" type="audio/wav">
+    </audio>
+    <audio id="menu-music" loop>
+        <source src="assets/mainsong.wav" type="audio/wav">
+    </audio>
+    <audio id="gameover-music">
+        <source src="assets/endinggame.wav" type="audio/wav">
+    </audio>
+
+    <div id="game-container">
+        <canvas id="game-canvas"></canvas>
+
+        <!-- HUD -->
+        <div id="hud" class="hud">
+            <div class="hud-top">
+                <div class="hud-item">
+                    <span class="hud-label">SCORE</span>
+                    <span id="score" class="hud-value">0</span>
+                </div>
+                <div class="hud-item">
+                    <span class="hud-label">SURVIVAL TIME</span>
+                    <span id="timer" class="hud-value">0:00</span>
+                </div>
+                <div class="hud-item health-container">
+                    <span class="hud-label">HULL INTEGRITY</span>
+                    <div class="health-bar-bg">
+                        <div id="health-bar" class="health-bar-fill"></div>
+                    </div>
+                    <span id="health-value" class="health-text">100</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Start Screen -->
+        <div id="start-screen" class="screen">
+            <div class="screen-content">
+                <h1 class="game-title">BLASTING THRU SPACE</h1>
+                <div class="mission-brief">
+                    <h2>MISSION BRIEFING</h2>
+                    <div class="brief-text">
+                        <p>Commander, you are entering a hostile sector of the Nascent Blazar.</p>
+                        <p>Your objective is to survive the endless waves of alien hostiles.</p>
+                    </div>
+                </div>
+                <div class="instructions">
+                    <h2>How to Play</h2>
+                    <div class="instruction-grid">
+                        <div class="instruction-item">
+                            <span class="key">↑ ↓ ← →</span>
+                            <p>Move in All Directions</p>
+                        </div>
+                        <div class="instruction-item">
+                            <span class="key">WASD</span>
+                            <p>Alternative Movement</p>
+                        </div>
+                        <div class="instruction-item">
+                            <span class="key">SPACE</span>
+                            <p>Shoot</p>
+                        </div>
+                    </div>
+                    <div class="enemy-guide">
+                        <h3>Enemy Types</h3>
+                        <div class="enemy-info">
+                            <div class="enemy-card small">
+                                <div class="enemy-preview small-enemy"></div>
+                                <p><strong>Small</strong> - Fast & Harmless</p>
+                            </div>
+                            <div class="enemy-card medium">
+                                <div class="enemy-preview medium-enemy"></div>
+                                <p><strong>Medium</strong> - Shoots Occasionally</p>
+                            </div>
+                            <div class="enemy-card large">
+                                <div class="enemy-preview large-enemy"></div>
+                                <p><strong>Large</strong> - Cannot Dodge!</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tips">
+                        <p>⏱️ Survive as long as possible! No time limit!</p>
+                        <p>⚠️ Touching enemies = Instant Death (unless invincible)</p>
+                        <p>💥 Each shot = -50 HP (2 hits max)</p>
+                        <p>⭐ Collect stars to heal +20 HP</p>
+                        <p>☄️ Restores ALL HP! </p>
+                        <p>🌀 Black hole destroys ALL enemies! </p>
+                        <p>📈 Difficulty increases infinitely until CHAOS!</p>
+                    </div>
+                </div>
+            </div>
+            <button id="start-button" class="game-button">START MISSION</button>
+        </div>
+
+        <!-- Game Over Screen -->
+        <div id="gameover-screen" class="screen hidden">
+            <div class="screen-content">
+                <h1 id="gameover-title">MISSION FAILED</h1>
+                <div class="stats-container">
+                    <div class="stat-item">
+                        <span class="stat-label">FINAL SCORE</span>
+                        <span id="final-score" class="stat-value">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">ENEMIES DESTROYED</span>
+                        <span id="enemies-killed" class="stat-value">0</span>
+                    </div>
+                </div>
+            </div>
+            <button id="restart-button" class="game-button">RETRY MISSION</button>
+        </div>
+
+
+    </div>
+
+    <!-- Game Scripts (Order Matters) -->
+    <script src="js/config.js"></script>
+    <script src="js/state.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/background.js"></script>
+    <script src="js/objects.js"></script>
+    <script src="js/player.js"></script>
+    <script src="js/enemies.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>
